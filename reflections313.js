@@ -46,33 +46,36 @@ function dayReward313Ensure() {
 function dayReward313Copy(record) {
   const q=DAY313_BY_ID.get(record.id), en=english3102;
   return {
-    title:en?'Congratulations. Day complete.':'Parabéns. Dia concluído.',
-    message:new Date().getHours()>=18
-      ? (en?'You completed every step you planned for today. Rest well, and good night.':'Você concluiu cada passo previsto para hoje. Descanse bem. Boa noite.')
-      : (en?'You completed every step you planned for today. Take a moment to recognize your effort.':'Você concluiu cada passo previsto para hoje. Reserve um momento para reconhecer seu esforço.'),
+    title:en?'Day complete.':'Dia concluído.',
+    message:en?'Congratulations on your effort.':'Parabéns pelo seu esforço.',
+    rest:new Date().getHours()>=18?(en?'Rest well. Good night.':'Descanse bem. Boa noite.'):'',
     caption:en?'Reflection of the day':'Reflexão do dia',
     text:en?q.en:q.pt,
     ref:en?q.refEn:q.refPt,
     kind:q.quote?(en?'Quotation · English edition':'Citação · tradução livre'):(en?'Original reflection inspired by':'Reflexão original inspirada em'),
-    close:en?'Close':'Fechar'
+    close:en?'Close':'Fechar',
+    review:en?'View completion':'Rever conclusão'
   };
 }
 function dayReward313Markup(r, card=false) {
-  const t=dayReward313Copy(r),c=counts();
-  const body='<div class="reward313-top"><span class="reward313-check" aria-hidden="true">✓</span><strong>100%</strong><span>'+esc(english3102?c.done+' of '+c.total+' steps':c.done+' de '+c.total+' passos')+'</span></div>'+
-    (card?'<h2>'+esc(t.title)+'</h2>':'')+'<p class="reward313-message">'+esc(t.message)+'</p>'+
-    '<div class="reward313-reflection"><div class="reward313-label">'+esc(t.caption)+'</div><blockquote>'+esc(t.text)+'</blockquote><p class="reward313-kind">'+esc(t.kind)+'</p><cite>'+esc(t.ref)+'</cite></div>';
-  return card?'<section class="card reward313-card">'+body+'</section>':'<div class="reward313-modal">'+body+'<button type="button" data-action="close" class="button primary full34">'+esc(t.close)+'</button></div>';
+  const t=dayReward313Copy(r),c=counts(),en=english3102;
+  const count=esc(en?c.done+' of '+c.total+' steps':c.done+' de '+c.total+' passos');
+  const reflection='<div class="reward313-reflection"><div class="reward313-label">'+esc(t.caption)+'</div><blockquote>'+esc(t.text)+'</blockquote><div class="reward313-credit"><span class="reward313-kind">'+esc(t.kind)+'</span><cite>'+esc(t.ref)+'</cite></div></div>';
+  const message='<p class="reward313-message">'+esc(t.message)+(t.rest?'<span>'+esc(t.rest)+'</span>':'')+'</p>';
+  if(card) return '<section class="card reward313-card"><div class="reward313-compact"><div class="reward313-small-ring"><span aria-hidden="true">✓</span><strong>100%</strong></div><div><h2>'+esc(t.title)+'</h2><span class="reward313-count">'+count+'</span></div></div>'+message+reflection+'<button type="button" data-action="reward313-review" class="button quiet reward313-review">'+esc(t.review)+'</button></section>';
+  return '<div class="reward313-modal"><div class="reward313-hero"><div class="reward313-ring"><span aria-hidden="true" class="reward313-tick">✓</span><strong>100%</strong></div><h2 id="reward313-title">'+esc(t.title)+'</h2><p class="reward313-count">'+count+'</p>'+message+'</div>'+reflection+'<button type="button" data-action="close" class="button reward313-close">'+esc(t.close)+'</button></div>';
 }
 function dayReward313Home() {
   const r=dayReward313Get();
   return r?dayReward313Markup(r,true):'';
 }
-function dayReward313Present() {
+function dayReward313Present(review=false) {
   if (document.hidden || window.umPassoBackground || dialog.open) return;
   const r=dayReward313Get();
-  if (!r || r.shown===true) return;
-  r.shown=true;
-  if (!save()) { r.shown=false; return; }
-  modal(dayReward313Copy(r).title,dayReward313Markup(r),()=>closeModal());
+  if (!r || (r.shown===true&&!review)) return;
+  if (r.shown!==true){
+    r.shown=true;
+    if (!save()) { r.shown=false; return; }
+  }
+  modal(dayReward313Copy(r).title,dayReward313Markup(r),()=>closeModal(),'reward313');
 }

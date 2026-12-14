@@ -1,7 +1,8 @@
 // A cada publicação que altera o app, incremente RELEASE e adicione uma entrada a NOTES.
-const RELEASE = '3.12.1';
+const RELEASE = '3.12.2';
 const NOTES = [
-  { version: RELEASE, text: 'Dia concluído: reconhecimento e reflexão diária bilíngue ao chegar a 100% dos passos e tarefas.', en: 'Day complete: recognition and a bilingual daily reflection when all steps and tasks are complete.' },
+  { version: RELEASE, text: 'Novo encerramento do dia: tela imersiva, destaque do progresso e reflexão em um visual mais elegante.', en: 'New day completion: immersive screen, clear progress and an elegant reflection.' },
+  { version: '3.12.1', text: 'Dia concluído: reconhecimento e reflexão diária bilíngue ao chegar a 100% dos passos e tarefas.', en: 'Day complete: recognition and a bilingual daily reflection when all steps and tasks are complete.' },
   { version: '3.12.0', text: 'Interface 3.12.0, temas e personalização, português e inglês, energia e prioridades, novos relatórios, módulos e atualizador.', en: '3.12.0 interface, themes and customization, Portuguese and English, energy and priorities, new reports, modules and updater.' },
   { version: '4.0-beta.2.1', text: 'Atualizador inteligente e acesso offline.', en: 'Smart updater and offline access.' },
   { version: '4.0-beta.2', text: 'Primeira versão PWA com acesso offline.', en: 'First PWA version with offline access.' }

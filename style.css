@@ -386,17 +386,49 @@ dialog{border-radius:24px;border:1px solid var(--line);color:var(--ink);backgrou
 #pwa-update-banner .button{margin:4px 6px 0 0}
 @media(display-mode:standalone){body .main{padding-top:calc(16px + env(safe-area-inset-top))}.mobile-nav{padding-bottom:max(9px,env(safe-area-inset-bottom))}}
 
-/* 3.12.1: quiet acknowledgement. It appears only at actual daily completion. */
-.reward313-card{padding:clamp(18px,5vw,28px);border:1px solid var(--line);background:var(--white);color:var(--ink);min-width:0}
-.reward313-top{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin:0 0 14px;color:var(--green-dark)}
-.reward313-top strong{font-size:clamp(1.5rem,5vw,2rem);line-height:1.2;font-variant-numeric:tabular-nums}
-.reward313-top>span:last-child{color:var(--muted);margin-left:auto;font-size:.9rem}
-.reward313-check{display:grid;place-items:center;width:35px;height:35px;border-radius:50%;background:var(--soft);font-weight:700;font-size:1.15rem}
-.reward313-card h2{font-size:1.35rem;line-height:1.3;margin:0 0 8px}
-.reward313-message{color:var(--muted);line-height:1.55;margin:0 0 18px}
-.reward313-reflection{padding:16px 0 16px 16px;border-left:3px solid var(--green);overflow-wrap:anywhere}
-.reward313-label{font-size:.78rem;font-weight:650;color:var(--green-dark);margin:0 0 12px}
-.reward313-reflection blockquote{margin:0 0 16px;color:var(--ink);font-size:1.16rem;line-height:1.5;font-weight:550;letter-spacing:-.015em}
-.reward313-reflection .reward313-kind{font-size:.75rem;color:var(--muted);margin:0 0 4px;line-height:1.35}
-.reward313-reflection cite{font-size:.86rem;font-style:normal;font-weight:600;color:var(--muted);line-height:1.4;display:block}
-.reward313-modal .button{margin-top:24px;width:100%}
+
+/* 3.12.2: a deliberate, quiet moment at the end of a completed day. */
+.reward313-card{padding:clamp(18px,5vw,26px);border:1px solid var(--line);background:var(--white);color:var(--ink);min-width:0}
+.reward313-compact{display:flex;align-items:center;gap:14px;margin:0 0 14px}
+.reward313-compact>div:last-child{min-width:0}
+.reward313-small-ring{width:60px;height:60px;flex:none;border:2px solid var(--green);border-radius:50%;display:grid;align-content:center;justify-items:center;gap:1px;color:var(--green-dark)}
+.reward313-small-ring span{font-size:.85rem;line-height:1}
+.reward313-small-ring strong{font-size:.95rem;line-height:1.2;font-variant-numeric:tabular-nums;letter-spacing:-.035em}
+.reward313-card h2{font-size:1.25rem;line-height:1.25;margin:0 0 4px;letter-spacing:-.035em}
+.reward313-count{color:var(--muted);font-size:.86rem;font-weight:500;line-height:1.4;font-variant-numeric:tabular-nums;margin:0}
+.reward313-message{color:var(--muted);font-size:.92rem;line-height:1.5;margin:0 0 16px}
+.reward313-message span{display:block}
+.reward313-reflection{padding:18px;min-width:0;border:1px solid var(--line);border-radius:18px;background:var(--white);overflow-wrap:anywhere}
+.reward313-label{font-size:.75rem;line-height:1.4;letter-spacing:.015em;font-weight:650;color:var(--green-dark);margin:0 0 13px}
+.reward313-reflection blockquote{margin:0 0 20px;color:var(--ink);font-size:1.13rem;line-height:1.53;font-weight:500;letter-spacing:-.018em}
+.reward313-credit{padding-top:13px;border-top:1px solid var(--line)}
+.reward313-kind{display:block;font-size:.73rem;color:var(--muted);margin:0 0 5px;line-height:1.4}
+.reward313-reflection cite{font-size:.84rem;font-style:normal;font-weight:600;color:var(--muted);line-height:1.45;display:block}
+
+/* Only this specific dialog changes; all editors keep their existing layout. */
+dialog.reward313-dialog[open]{width:min(92vw,510px);max-width:calc(100vw - 24px);border-radius:26px;background:var(--white);background-image:radial-gradient(ellipse at 50% 0%,color-mix(in srgb,var(--green) 10%,transparent),transparent 46%);box-shadow:0 22px 80px #0005;overflow:auto;overscroll-behavior:contain}
+dialog.reward313-dialog::backdrop{background:#071710b8;backdrop-filter:blur(5px)}
+#dialog.reward313-dialog #dialogForm{padding:clamp(20px,5vw,30px)}
+.reward313-modal{max-width:480px;width:100%;margin:0 auto;display:flex;flex-direction:column;gap:23px;min-width:0}
+.reward313-hero{display:flex;flex-direction:column;align-items:center;text-align:center;padding:8px 0 0}
+.reward313-ring{box-sizing:border-box;width:112px;height:112px;border:3px solid var(--green);border-radius:50%;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;margin:5px 0 22px;background:var(--soft);background:color-mix(in srgb,var(--green) 8%,var(--white));color:var(--green-dark);box-shadow:0 0 0 7px color-mix(in srgb,var(--green) 9%,transparent)}
+.reward313-ring strong{font-size:1.85rem;font-weight:740;line-height:1;letter-spacing:-.065em;font-variant-numeric:tabular-nums}
+.reward313-tick{font-size:1.05rem;line-height:1;font-weight:700}
+.reward313-hero h2{font-size:clamp(1.65rem,7vw,2rem);font-weight:740;line-height:1.16;letter-spacing:-.045em;margin:0 0 8px}
+.reward313-hero .reward313-count{font-size:.91rem;margin:0 0 15px}
+.reward313-hero .reward313-message{margin:0;font-size:.97rem;line-height:1.5}
+.reward313-modal .reward313-reflection{padding:clamp(18px,5vw,24px);background:var(--white);background:color-mix(in srgb,var(--white) 96%,var(--green) 4%)}
+.reward313-modal .reward313-reflection blockquote{font-size:clamp(1.15rem,4.5vw,1.32rem);font-weight:500;line-height:1.52;letter-spacing:-.025em;margin-bottom:20px}
+.reward313-modal .reward313-close{width:100%;min-height:48px;margin:0;border:1px solid var(--line);border-radius:14px;background:var(--white);color:var(--ink);font-weight:650;box-shadow:none}
+.reward313-modal .reward313-close:active{background:var(--soft)}
+.reward313-modal .reward313-close:focus-visible{outline:2px solid var(--green);outline-offset:3px}
+@media(max-width:600px){
+  dialog.reward313-dialog[open]{position:fixed;inset:0;margin:0;width:100%;height:100%;height:100dvh;max-width:none;max-height:none;border:0;border-radius:0;background-color:var(--bg);box-shadow:none}
+  #dialog.reward313-dialog #dialogForm{display:flex;align-items:center;min-height:100%;box-sizing:border-box;padding:calc(clamp(18px,5vw,28px) + env(safe-area-inset-top)) clamp(20px,6vw,32px) calc(clamp(18px,5vw,28px) + env(safe-area-inset-bottom))}
+  .reward313-modal{margin:auto;gap:24px}
+  .reward313-modal .reward313-close{margin-top:4px}
+}
+@media(max-height:660px){.reward313-modal{gap:18px}.reward313-ring{width:91px;height:91px;margin-bottom:18px}.reward313-hero .reward313-count{margin-bottom:10px}}
+/* Reduce-motion preferences are respected: this screen has no entrance animation. */
+
+.reward313-card .reward313-review{min-height:44px;width:100%;margin:10px 0 0;color:var(--green-dark);font-weight:650;border:0;background:transparent}
