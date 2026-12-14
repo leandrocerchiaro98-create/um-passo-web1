@@ -1,18 +1,74 @@
-(()=>{
-const nativeOnly=new Set(['testNotice','notifyPermission','exactPermission','clockAlarm','clockTimer','clockTask23','calendar23','voiceTask','password30','channels30','battery23','chooseFolder23','disableFolder23','restoreAuto23','pullFolder39','checkpoint39','sendSleepAlarm']);
-window.umPassoWebDecorate=(page)=>{
- const main=document.getElementById('main');
- if(['inicio','ajustes','alarmes','remedios','sono','agua','foco','agenda'].includes(page)){
- const note=document.createElement('p');note.className='web-note';note.textContent=page==='inicio'?'Web Beta · No iPhone, abra no Safari e use Compartilhar → Adicionar à Tela de Início. Os dados ficam neste navegador. Não há alarmes em segundo plano.':'Web Beta · Sem alarmes ou notificações programadas em segundo plano. Use os avisos do próprio celular para horários importantes.';main.prepend(note);
- }
- for(const b of main.querySelectorAll('button[data-action]'))if(nativeOnly.has(b.dataset.action)){b.disabled=true;b.title='Indisponível na versão web';}
-};
-if(typeof page!=='undefined')window.umPassoWebDecorate(page);
+// Web/iOS platform adapter. No Android bridge is simulated.
+(() => {
+  'use strict';
+  const tr=(pt,en)=>typeof english3102!=='undefined'&&english3102?en:pt;
+  window.umPassoWebTr=tr;
+  const notice=()=>tr('Avisos no PWA funcionam apenas enquanto o app está aberto e visível. Para horários importantes, especialmente medicamentos e despertar, use o Relógio ou Lembretes do iPhone.','PWA reminders work only while the app is open and visible. For important times, especially medication and wake-up, use your phone’s Clock or Reminders.');
+  const nativeOnly=new Set(['notifyPermission','exactPermission','clockAlarm','clockTimer','clockTask23','clockTask','calendarPermission31','voiceTask','voice23','password30','channels30','battery23','chooseFolder23','backupFolder23','disableFolder23','restoreAuto23','restore23','pullFolder39','checkpoint39','sendSleepAlarm','sleepClock','showAlarms','reschedule39','testNotice','testAlarm34','testWaterAlarm35','testBed311','testScheduled30','stopSleep311','haptic','backup23','exportProtected30']);
+  function decorate(pageName){
+    const root=document.getElementById('main');if(!root)return;
+    const label=tr('Indisponível no PWA','Unavailable in the PWA');
+    for(const b of root.querySelectorAll('button[data-action]'))if(nativeOnly.has(b.dataset.action)){b.disabled=true;b.title=label}
+    if(['inicio','ajustes','sono','agua','remedios','alarmes','foco'].includes(pageName)&&!root.querySelector('.web-note')){
+      const n=document.createElement('p');n.className='web-note';
+      n.textContent=pageName==='inicio'?tr('Um Passo Web 3.12.0 · No iPhone, abra pelo Safari e adicione à tela de início. Seus dados ficam no dispositivo.','Um Passo Web 3.12.0 · On iPhone, open in Safari and add to Home Screen. Your data stays on this device.'):notice();
+      root.prepend(n);
+    }
+    for(const e of root.querySelectorAll('p,small')){
+      if(/Disponível (apenas )?no APK Android|Available (only )?in Android APK|Available (only )?on Android APK/i.test(e.textContent))e.textContent=notice();
+      else if(/Avisa quando o tempo acabar com o app em segundo plano|Alerts when the timer ends with the app in the background/i.test(e.textContent))e.textContent=tr('Avisa quando o timer acaba com o app aberto.','Alerts when the timer ends while the app is open.');
+    }
+  }
+  window.umPassoWebDecorate=decorate;
+  document.addEventListener('click',e=>{
+    const b=e.target.closest?.('button[data-action]');
+    if(!b)return;
+    if(nativeOnly.has(b.dataset.action)){e.preventDefault();e.stopImmediatePropagation();toast(notice());return}
+    if(b.dataset.action==='webSoundTest'){e.preventDefault();e.stopImmediatePropagation();unlockAudio();setTimeout(()=>{alertSound();toast(tr('Teste de som com o app aberto.','Sound test while the app is open.'))},150)}
+  },true);
+  const card=(title,body)=>'<section class="card page-card"><h2>'+title+'</h2>'+body+'</section>';
+  window.umPassoWebClock=()=>card(tr('Relógio do celular','Phone clock'),'<p class="description">'+notice()+'</p><button class="button secondary full34" data-page="alarmes">'+tr('Ver programação de avisos','View planned reminders')+'</button>');
+  window.umPassoWebTransfer=()=>card(tr('Transferir entre dispositivos','Transfer between devices'),'<p class="description">'+tr('Use Exportar e Importar no painel de dados. O arquivo JSON não é criptografado e pode conter informações privadas; guarde-o em segurança.','Use Export and Import in the data panel. The JSON file is unencrypted and can contain private information; store it securely.')+'</p>');
+  window.umPassoWebAgenda=()=>header(tr('Minha agenda','My calendar'),tr('Planeje compromissos e exporte para o calendário.','Plan events and export them to your calendar.'),'',false)+card(tr('Calendário do celular','Phone calendar'),'<p class="description">'+tr('O PWA não lê eventos do calendário do iPhone. Você pode exportar uma tarefa como arquivo .ics e abrir no Calendário.','The PWA cannot read iPhone calendar events. Export a task as an .ics file and open it in Calendar.')+'</p><button class="button secondary full34" data-action="calendar23">'+tr('Exportar tarefa para calendário','Export task to calendar')+'</button>');
+  const escapeICS=x=>String(x).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
+  const dateICS=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
+  window.umPassoCalendarExport=(title,start,end)=>{
+    if(!Number.isFinite(start)||!Number.isFinite(end)||end<=start)return;
+    const lines=['BEGIN:VCALENDAR','VERSION:2.0','PRODID:-//Um Passo//PWA//EN','CALSCALE:GREGORIAN','BEGIN:VEVENT','UID:'+Date.now()+'-'+Math.random().toString(36).slice(2)+'@umpasso','DTSTAMP:'+dateICS(Date.now()),'DTSTART:'+dateICS(start),'DTEND:'+dateICS(end),'SUMMARY:'+escapeICS(title),'END:VEVENT','END:VCALENDAR',''].join('\r\n');
+    const url=URL.createObjectURL(new Blob([lines],{type:'text/calendar;charset=utf-8'}));
+    const a=document.createElement('a');a.href=url;a.download='um-passo.ics';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);
+    toast(tr('Arquivo de calendário preparado. Abra-o no Calendário.','Calendar file prepared. Open it in Calendar.'));
+  };
+  window.umPassoWebHealth=()=>header(tr('Saúde do aplicativo','App health'),tr('Diagnóstico local da versão web.','Local web diagnostics.'),'',false)+card(tr('Armazenamento','Storage'),'<p class="description">'+tr('O PWA usa armazenamento local do navegador, não SQLite. Os dados não são sincronizados automaticamente com outros aparelhos.','The PWA uses browser local storage, not SQLite. Data is not automatically synced across devices.')+'</p><div class="diagnostic30"><span>'+tr('Dados salvos','Data saved')+'</span><b>'+(!storageError?tr('Sim','Yes'):tr('Confira o armazenamento','Check storage'))+'</b></div><div class="diagnostic30"><span>Offline</span><b>'+(navigator.serviceWorker?.controller?tr('Ativo','Active'):tr('Preparando','Preparing'))+'</b></div><button class="button secondary full34" data-page="ajustes">'+tr('Gerenciar seus dados','Manage your data')+'</button>');
+  window.umPassoWebAlarms=()=>{
+    const plan=reminderPlan().sort((a,b)=>a.at-b.at);
+    const rows=plan.map(x=>'<div class="timeline-row39"><div class="time39">'+esc(localClock39(x.at))+'<small>'+esc(shortDate(dateKey(new Date(x.at))))+'</small></div><div class="row-body"><strong>'+esc(alarmLabel39(x))+'</strong><small>'+tr(x.mode==='alarm'||x.sound?'Som · app aberto':'Aviso · app aberto',x.mode==='alarm'||x.sound?'Sound · app open':'Reminder · app open')+'</small></div><button class="button quiet" data-page="'+esc(alarmPage39(x))+'">'+tr('Abrir','Open')+'</button></div>').join('');
+    return header(tr('Central de alarmes','Alarm center'),tr('Acompanhe os próximos horários.','View upcoming reminders.'),'',false)+card(tr('Funcionamento','Availability'),'<p class="description">'+notice()+'</p><button class="button secondary full34" data-action="webSoundTest">'+tr('Testar som','Test sound')+'</button>')+card(tr('Próximos avisos','Upcoming reminders'),rows||'<p class="description">'+tr('Nenhum aviso programado.','No reminders scheduled.')+'</p>')+card(tr('Gerenciar por área','Manage by area'),'<div class="action-grid39">'+[['sono',tr('Sono','Sleep')],['agua',tr('Hidratação','Hydration')],['remedios',tr('Medicamentos','Medication')],['tarefas',tr('Tarefas','Tasks')],['rotinas',tr('Rotinas','Routines')],['ajustes',tr('Outros avisos','Other reminders')]].map(([p,l])=>'<button class="button secondary" data-page="'+p+'">'+l+'</button>').join('')+'</div>');
+  };
+  // Only foreground reminders; no background timer or push service is claimed.
+  let last=Date.now(), seen=new Set();
+  document.addEventListener('pointerdown',()=>{try{unlockAudio()}catch{}},{passive:true});
+  document.addEventListener('visibilitychange',()=>{last=Date.now();});
+  setInterval(()=>{
+    const now=Date.now(), start=Math.max(last,now-12000);last=now;
+    if(document.hidden||typeof reminderPlan!=='function')return;
+    try{
+      for(const item of reminderPlan(new Date(start-1))){
+        if(item.id==='timer'||item.at<=start-1||item.at>now)continue;
+        const key=item.id+'@'+item.at;if(seen.has(key))continue;seen.add(key);
+        toast(alarmLabel39(item));
+        if(item.sound||item.mode==='alarm')alertSound();
+      }
+      if(seen.size>300)seen=new Set([...seen].slice(-150));
+    }catch{}
+  },4000);
+  // Existing Android render ran before this adapter was loaded.
+  if(typeof render==='function')render();
 })();
-
 // Updates do PWA: nenhuma alteração à base de dados local.
 (() => {
   'use strict';
+  const tr=(pt,en)=>window.umPassoWebTr(pt,en);
   const CHECK_INTERVAL = 15 * 60 * 1000;
   let registration = null, pending = null, info = null, pendingInfo = null;
   let lastCheck = 0, checking = false, applying = false, readyToReload = false, failure = '';
@@ -51,14 +107,14 @@ if(typeof page!=='undefined')window.umPassoWebDecorate(page);
       document.body.append(box);
     }
     box.replaceChildren();
-    box.append(make('strong', applying ? 'Atualizando…' : 'Nova versão disponível'));
-    const current = readyToReload ? 'A nova versão está pronta. Salve alterações abertas e recarregue.' :
-      applying ? 'Aguarde a conclusão.' : 'Salve alterações abertas antes de atualizar.' +
+    box.append(make('strong', applying ? tr('Atualizando…','Updating…') : tr('Nova versão disponível','New version available')));
+    const current = readyToReload ? tr('A nova versão está pronta. Salve alterações abertas e recarregue.','A new version is ready. Save open changes and reload.') :
+      applying ? tr('Aguarde a conclusão.','Please wait.') : tr('Salve alterações abertas antes de atualizar.','Save open changes before updating.') +
       (pendingInfo ? ' · ' + pendingInfo.version : '');
     box.append(make('p', current, 'description'));
     if (!applying) {
-      box.append(button(readyToReload ? 'Recarregar agora' : 'Atualizar agora', updateNow, true));
-      box.append(button('Depois', () => box.remove()));
+      box.append(button(readyToReload ? tr('Recarregar agora','Reload now') : tr('Atualizar agora','Update now'), updateNow, true));
+      box.append(button(tr('Depois','Later'), () => box.remove()));
     }
   }
   function settings() {
@@ -66,30 +122,32 @@ if(typeof page!=='undefined')window.umPassoWebDecorate(page);
     if (!main) return;
     const old = document.getElementById('pwa-update-settings');
     if (old) old.remove();
-    if (typeof page === 'undefined' || page !== 'ajustes') return;
+    if (typeof page === 'undefined' || page !== 'atualizacoes') return;
     const box = make('section', '', 'card page-card'); box.id = 'pwa-update-settings';
-    box.append(make('h2', 'Atualizações'));
-    box.append(make('p', 'Versão em uso: ' + (info ? info.version : 'Web Beta 2 (verificando)'), 'description'));
-    const status = make('p', failure || (applying ? 'Aplicando atualização…' :
-      readyToReload ? 'Atualização pronta para recarregar.' : pending ? 'Nova versão disponível.' :
-      checking ? 'Verificando…' : !sw ? 'Atualização automática indisponível neste navegador.' :
-      !navigator.onLine ? 'Sem conexão. O aplicativo continua disponível offline.' :
-      'Verificação automática ao abrir o aplicativo.'), 'description');
+    box.append(make('h2', tr('Atualizações','Updates')));
+    box.append(make('p', tr('Versão em uso: ','Installed version: ') + (info ? info.version : tr('Verificando…','Checking…')), 'description'));
+    const status = make('p', failure || (applying ? tr('Aplicando atualização…','Applying update…') :
+      readyToReload ? tr('Atualização pronta para recarregar.','Update ready to reload.') : pending ? tr('Nova versão disponível.','New version available.') :
+      checking ? tr('Verificando…','Checking…') : !sw ? tr('Atualização automática indisponível neste navegador.','Automatic updates unavailable in this browser.') :
+      !navigator.onLine ? tr('Sem conexão. O aplicativo continua disponível offline.','Offline. Your app remains available.') :
+      tr('Verificação automática ao abrir o aplicativo.','Automatic check when opening the app.')), 'description');
     status.setAttribute('role','status'); box.append(status);
-    const b = button('Verificar atualizações', () => check(true)); b.disabled = checking || !registration || applying || !navigator.onLine;
+    const b = button(tr('Verificar atualizações','Check for updates'), () => check(true)); b.disabled = checking || !registration || applying || !navigator.onLine;
     box.append(b);
-    if (pending || readyToReload) box.append(button('Atualizar agora', updateNow, true));
+    if (pending || readyToReload) box.append(button(tr('Atualizar agora','Update now'), updateNow, true));
     if (info && Array.isArray(info.notes)) {
       const details = make('details'); details.style.marginTop = '14px';
-      details.append(make('summary','Histórico de novidades'));
+      details.append(make('summary',tr('Histórico de novidades','Release history')));
       for (const note of info.notes) {
-        details.append(make('p', note.version + ' — ' + note.text, 'description'));
+        details.append(make('p', note.version + ' — ' + tr(note.text,note.en||note.text), 'description'));
       }
       box.append(details);
     }
-    main.append(box);
+    const panel=document.getElementById('pwa-update-panel');
+    if(panel)panel.replaceChildren(box);else main.append(box);
   }
   function refresh() { settings(); banner(); }
+  window.umPassoWebVersion=()=>info?.version||'3.12.0';
   const decorate = window.umPassoWebDecorate;
   window.umPassoWebDecorate = pageName => { if (decorate) decorate(pageName); settings(); };
   async function detect() {
@@ -112,7 +170,7 @@ if(typeof page!=='undefined')window.umPassoWebDecorate(page);
     worker.addEventListener('statechange', () => {
       if (worker.state === 'installed') detect();
       if (worker.state === 'redundant' && !applying) {
-        failure = 'Não foi possível preparar a nova versão. Tente novamente com internet.';
+        failure = tr('Não foi possível preparar a nova versão. Tente novamente com internet.','Could not prepare the update. Try again online.');
         refresh();
       }
     });
@@ -124,8 +182,8 @@ if(typeof page!=='undefined')window.umPassoWebDecorate(page);
       await registration.update();
       watch(registration.installing);
       await detect();
-      if (force && !pending && !registration.installing && !readyToReload) failure = 'Você está usando a versão disponível.';
-    } catch { failure = 'Não foi possível verificar agora. Tente novamente quando houver internet.'; }
+      if (force && !pending && !registration.installing && !readyToReload) failure = tr('Você está usando a versão disponível.','You are up to date.');
+    } catch { failure = tr('Não foi possível verificar agora. Tente novamente quando houver internet.','Could not check. Try again online.'); }
     finally { checking = false; refresh(); }
   }
   function updateNow() {
@@ -136,10 +194,10 @@ if(typeof page!=='undefined')window.umPassoWebDecorate(page);
     try {
       pending.postMessage({ type: 'UMPASSO_ACTIVATE' });
       installTimer = setTimeout(() => {
-        applying = false; failure = 'A atualização demorou. Tente novamente ou feche e abra o aplicativo.'; detect();
+        applying = false; failure = tr('A atualização demorou. Tente novamente ou feche e abra o aplicativo.','Update timed out. Retry or reopen the app.'); detect();
       }, 20000);
     } catch {
-      applying = false; failure = 'Não foi possível aplicar a atualização.'; refresh();
+      applying = false; failure = tr('Não foi possível aplicar a atualização.','Could not apply the update.'); refresh();
     }
   }
   settings();
@@ -161,7 +219,7 @@ if(typeof page!=='undefined')window.umPassoWebDecorate(page);
     info = await ask(sw.controller);
     await detect();
     check();
-  }).catch(() => { failure = 'Não foi possível iniciar o modo offline e as atualizações.'; refresh(); });
+  }).catch(() => { failure = tr('Não foi possível iniciar o modo offline e as atualizações.','Could not start offline mode and updates.'); refresh(); });
   document.addEventListener('visibilitychange', () => {
     if (document.visibilityState === 'visible') { detect(); check(true); }
   });

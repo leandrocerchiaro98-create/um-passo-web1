@@ -1,11 +1,11 @@
-UM PASSO WEB 4.0 BETA 2.1 — ATUALIZAÇÕES
+UM PASSO WEB 3.12.0 — ATUALIZAÇÕES
 URL permanente: https://leandrocerchiaro98-create.github.io/um-passo-web1/
 No iPhone: Safari > Compartilhar > Adicionar à Tela de Início. Abra online uma vez para preparar o cache.
 Dados locais sujeitos à limpeza pelo navegador. Exporte backups JSON em Configurações; não são criptografados. Não publique backups.
 Sem alarmes em segundo plano ou integração nativa. Use Relógio/Lembretes para horários importantes.
 
 ATUALIZAÇÕES DO PWA
-- Verificação ao abrir, voltar à tela, recuperar conexão, a cada 15 minutos em uso ou em Configurações > Atualizações.
+- Verificação ao abrir, voltar à tela, recuperar conexão, a cada 15 minutos em uso ou em Perfil > Atualizações.
 - A nova versão só fica disponível após o Service Worker baixar todos os arquivos essenciais.
 - Com o aplicativo aberto, o usuário pode aplicar a versão ou continuar usando a anterior. Fechar todas as janelas permite ao navegador ativar a atualização normalmente.
 - Nenhum dado de usuário é apagado pelo atualizador. Salve formulários abertos antes de recarregar.
@@ -17,3 +17,4 @@ PARA PUBLICAR UMA NOVA VERSÃO
 4. Teste no endereço permanente: versão, atualização, persistência de dados e abertura offline.
 5. Não há necessidade de distribuir um novo link.
 Se o usuário ainda estiver na versão anterior ao atualizador inteligente, feche completamente o PWA e reabra online para ativar a nova versão; isso pode exigir duas aberturas.
+3.12.0: Interface e lógica do Android Beta; funções nativas adaptadas para web: avisos em primeiro plano, exportação de calendário .ics, armazenamento local e tradução por vocabulário/manual. Não há AlarmManager, SQLite, leitor de calendário, tradução ML nativa ou alertas em segundo plano.
