@@ -1,5 +1,50 @@
-const CACHE='um-passo-web-beta2-v1';
-const SHELL=['./','./index.html','./style.css','./app.js','./pwa.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
-self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>c.addAll(SHELL))));
-self.addEventListener('activate',e=>e.waitUntil((async()=>{for(const k of await caches.keys())if(k.startsWith('um-passo-web-')&&k!==CACHE)await caches.delete(k);await self.clients.claim();})()));
-self.addEventListener('fetch',e=>{if(e.request.method!=='GET'||!e.request.url.startsWith(self.registration.scope))return;e.respondWith((async()=>{const c=await caches.open(CACHE);if(e.request.mode==='navigate')return (await c.match('./index.html'))||fetch(e.request);return (await c.match(e.request))||fetch(e.request);})());});
+// A cada publicação que altera o app, incremente RELEASE e adicione uma entrada a NOTES.
+const RELEASE = '4.0-beta.2.1';
+const NOTES = [
+  { version: RELEASE, text: 'Atualizador inteligente: verificação automática, aviso de nova versão, instalação sem novo link e histórico.' },
+  { version: '4.0-beta.2', text: 'Primeira versão PWA com acesso offline.' }
+];
+const PREFIX = 'um-passo-web-';
+const CACHE = PREFIX + RELEASE;
+const SHELL = ['./','./index.html','./style.css','./app.js','./pwa.js','./manifest.webmanifest','./icon-180.png','./icon-192.png','./icon-512.png'];
+
+// Instale o conjunto completo antes de disponibilizar uma atualização.
+// O cache anterior permanece funcionando se algum download falhar.
+self.addEventListener('install', event => {
+  event.waitUntil((async () => {
+    const cache = await caches.open(CACHE);
+    try {
+      await cache.addAll(SHELL.map(path => new Request(new URL(path, self.registration.scope), { cache: 'reload' })));
+    } catch (error) {
+      await caches.delete(CACHE);
+      throw error;
+    }
+  })());
+});
+self.addEventListener('activate', event => {
+  event.waitUntil((async () => {
+    for (const key of await caches.keys()) {
+      if (key.startsWith(PREFIX) && key !== CACHE) await caches.delete(key);
+    }
+    await self.clients.claim();
+  })());
+});
+self.addEventListener('message', event => {
+  const type = event.data && event.data.type;
+  if (type === 'UMPASSO_VERSION' && event.ports[0]) {
+    event.ports[0].postMessage({ version: RELEASE, notes: NOTES });
+  }
+  if (type === 'UMPASSO_ACTIVATE') event.waitUntil(self.skipWaiting());
+});
+self.addEventListener('fetch', event => {
+  const request = event.request;
+  if (request.method !== 'GET' || !request.url.startsWith(self.registration.scope)) return;
+  const url = new URL(request.url);
+  const shell = SHELL.find(path => new URL(path, self.registration.scope).pathname === url.pathname);
+  event.respondWith((async () => {
+    const cache = await caches.open(CACHE);
+    if (request.mode === 'navigate') return (await cache.match(new URL('./index.html', self.registration.scope))) || fetch(request);
+    if (shell) return (await cache.match(new URL(shell, self.registration.scope))) || fetch(request);
+    return fetch(request);
+  })());
+});
