@@ -47,23 +47,32 @@ function dayReward313Copy(record) {
   const q=DAY313_BY_ID.get(record.id), en=english3102;
   return {
     title:en?'Day complete.':'Dia concluído.',
+    heroTitle:en?['You made it','this far.']:['Você chegou','até aqui.'],
     message:en?'Congratulations on your effort.':'Parabéns pelo seu esforço.',
     rest:new Date().getHours()>=18?(en?'Rest well. Good night.':'Descanse bem. Boa noite.'):'',
+    farewell:new Date().getHours()>=18?(en?'Good night.':'Boa noite.'):'',
     caption:en?'Reflection of the day':'Reflexão do dia',
     text:en?q.en:q.pt,
     ref:en?q.refEn:q.refPt,
     kind:q.quote?(en?'Quotation · English edition':'Citação · tradução livre'):(en?'Original reflection inspired by':'Reflexão original inspirada em'),
-    close:en?'Close':'Fechar',
+    close:en?'Close':'Encerrar',
     review:en?'View completion':'Rever conclusão'
   };
+}
+function dayReward315Date() {
+  const d=new Date(today()+'T12:00:00');
+  const p=new Intl.DateTimeFormat(english3102?'en-US':'pt-BR',{day:'2-digit',month:'short',year:'numeric'}).formatToParts(d);
+  const part=k=>(p.find(x=>x.type===k)?.value||'').replace(/\./g,'');
+  return (english3102?part('month')+' '+part('day')+', '+part('year'):part('day')+' '+part('month')+' '+part('year')).toUpperCase();
 }
 function dayReward313Markup(r, card=false) {
   const t=dayReward313Copy(r),c=counts(),en=english3102;
   const count=esc(en?c.done+' of '+c.total+' steps':c.done+' de '+c.total+' passos');
+  const completedCount=esc(en?c.done+' of '+c.total+' steps completed':c.done+' de '+c.total+' passos concluídos');
   const reflection='<div class="reward313-reflection"><div class="reward313-label">'+esc(t.caption)+'</div><blockquote>'+esc(t.text)+'</blockquote><div class="reward313-credit"><span class="reward313-kind">'+esc(t.kind)+'</span><cite>'+esc(t.ref)+'</cite></div></div>';
   const message='<p class="reward313-message">'+esc(t.message)+(t.rest?'<span>'+esc(t.rest)+'</span>':'')+'</p>';
-  if(card) return '<section class="card reward313-card"><div class="reward313-compact"><div class="reward313-small-ring"><span aria-hidden="true">✓</span><strong>100%</strong></div><div><h2>'+esc(t.title)+'</h2><span class="reward313-count">'+count+'</span></div></div>'+message+reflection+'<button type="button" data-action="reward313-review" class="button quiet reward313-review">'+esc(t.review)+'</button></section>';
-  return '<div class="reward313-modal"><div class="reward313-hero"><div class="reward313-ring"><span aria-hidden="true" class="reward313-tick">✓</span><strong>100%</strong></div><h2 id="reward313-title">'+esc(t.title)+'</h2><p class="reward313-count">'+count+'</p>'+message+'</div>'+reflection+'<button type="button" data-action="close" class="button reward313-close">'+esc(t.close)+'</button></div>';
+  if(card) return '<section class="card reward313-card"><div class="reward315-home-top"><div><h2>'+esc(t.title)+'</h2><span class="reward313-count">'+count+'</span></div><strong>100%</strong></div>'+message+reflection+'<button type="button" data-action="reward313-review" class="button quiet reward313-review">'+esc(t.review)+' <span aria-hidden="true">→</span></button></section>';
+  return '<div class="reward313-modal reward315-editorial"><header class="reward315-scene"><div class="reward315-masthead"><strong class="reward315-brand"><span class="reward315-brand-mark" aria-hidden="true"><i></i><i></i><i></i></span><span>umpasso.</span></strong><time datetime="'+esc(today())+'">'+esc(dayReward315Date())+'</time></div></header><div class="reward315-body"><div class="reward315-headline"><h2 id="reward313-title"><span>'+esc(t.heroTitle[0])+'</span> <span>'+esc(t.heroTitle[1])+'</span></h2><p class="reward315-progress">'+completedCount+' <span aria-hidden="true">·</span> <strong>100%</strong></p></div>'+reflection+'<footer class="reward315-goodnight"><p>'+esc(t.message+(t.farewell?' '+t.farewell:''))+'</p><button type="button" data-action="close" class="button reward313-close">'+esc(t.close)+' <span aria-hidden="true">→</span></button></footer></div></div>';
 }
 function dayReward313Home() {
   const r=dayReward313Get();
@@ -77,5 +86,5 @@ function dayReward313Present(review=false) {
     r.shown=true;
     if (!save()) { r.shown=false; return; }
   }
-  modal(dayReward313Copy(r).title,dayReward313Markup(r),()=>closeModal(),'reward313');
+  modal(dayReward313Copy(r).heroTitle.join(' '),dayReward313Markup(r),()=>closeModal(),'reward313');
 }
