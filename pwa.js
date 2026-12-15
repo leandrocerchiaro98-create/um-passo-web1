@@ -11,7 +11,7 @@
     for(const b of root.querySelectorAll('button[data-action]'))if(nativeOnly.has(b.dataset.action)){b.disabled=true;b.title=label}
     if(['inicio','ajustes','sono','agua','remedios','alarmes','foco'].includes(pageName)&&!root.querySelector('.web-note')){
       const n=document.createElement('p');n.className='web-note';
-      n.textContent=pageName==='inicio'?tr('Um Passo Web 3.13.1 · No iPhone, abra pelo Safari e adicione à tela de início. Seus dados ficam no dispositivo.','Um Passo Web 3.13.1 · On iPhone, open in Safari and add to Home Screen. Your data stays on this device.'):notice();
+      n.textContent=pageName==='inicio'?tr('Um Passo Web 3.13.2 · No iPhone, abra pelo Safari e adicione à tela de início. Seus dados ficam no dispositivo.','Um Passo Web 3.13.2 · On iPhone, open in Safari and add to Home Screen. Your data stays on this device.'):notice();
       root.prepend(n);
     }
     for(const e of root.querySelectorAll('p,small')){
@@ -144,7 +144,7 @@
     if(panel)panel.replaceChildren(box);else main.append(box);
   }
   function refresh() { settings(); banner(); }
-  window.umPassoWebVersion=()=>info?.version||'3.13.1';
+  window.umPassoWebVersion=()=>info?.version||'3.13.2';
   const decorate = window.umPassoWebDecorate;
   window.umPassoWebDecorate = pageName => { if (decorate) decorate(pageName); settings(); };
   async function detect() {

@@ -714,7 +714,7 @@ dialog.reward313-dialog::backdrop{background:#040605ce;backdrop-filter:blur(5px)
 .focus-mode320{color:var(--green-dark);font-size:.76em;font-weight:650;margin-bottom:8px}
 .focus-note320{color:var(--muted);font-size:.81em;line-height:1.4;margin-top:8px}
 .focus-main320 .timer-ring{width:min(65vw,242px);max-width:100%;margin:25px auto 26px}
-.focus-main320 .timer-caption{color:var(--muted);font-size:.7em;line-height:1.4;background:transparent}
+.focus-main320 .timer-caption{color:var(--muted);font-size:.86rem;line-height:1.35;letter-spacing:0;font-weight:500;background:transparent;max-width:160px;margin:7px auto 0;white-space:normal}
 .focus-primary320{display:flex;gap:10px;align-items:stretch}
 .focus-primary320 .primary{flex:1;min-width:0;min-height:54px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:650}
 .focus-primary320 svg,.finish320 svg{width:19px;height:19px}
