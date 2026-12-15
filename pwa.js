@@ -11,7 +11,7 @@
     for(const b of root.querySelectorAll('button[data-action]'))if(nativeOnly.has(b.dataset.action)){b.disabled=true;b.title=label}
     if(['inicio','ajustes','sono','agua','remedios','alarmes','foco'].includes(pageName)&&!root.querySelector('.web-note')){
       const n=document.createElement('p');n.className='web-note';
-      n.textContent=pageName==='inicio'?tr('Um Passo Web 3.12.4 · No iPhone, abra pelo Safari e adicione à tela de início. Seus dados ficam no dispositivo.','Um Passo Web 3.12.4 · On iPhone, open in Safari and add to Home Screen. Your data stays on this device.'):notice();
+      n.textContent=pageName==='inicio'?tr('Um Passo Web 3.12.6 · No iPhone, abra pelo Safari e adicione à tela de início. Seus dados ficam no dispositivo.','Um Passo Web 3.12.6 · On iPhone, open in Safari and add to Home Screen. Your data stays on this device.'):notice();
       root.prepend(n);
     }
     for(const e of root.querySelectorAll('p,small')){
@@ -28,7 +28,7 @@
   },true);
   const card=(title,body)=>'<section class="card page-card"><h2>'+title+'</h2>'+body+'</section>';
   window.umPassoWebClock=()=>card(tr('Relógio do celular','Phone clock'),'<p class="description">'+notice()+'</p><button class="button secondary full34" data-page="alarmes">'+tr('Ver programação de avisos','View planned reminders')+'</button>');
-  window.umPassoWebTransfer=()=>card(tr('Transferir entre dispositivos','Transfer between devices'),'<p class="description">'+tr('Use Exportar e Importar no painel de dados. O arquivo JSON não é criptografado e pode conter informações privadas; guarde-o em segurança.','Use Export and Import in the data panel. The JSON file is unencrypted and can contain private information; store it securely.')+'</p>');
+  window.umPassoWebTransfer=()=>'<section class="card page-card pref-panel318"><h2>'+tr('Transferir entre dispositivos','Transfer between devices')+'</h2><p class="description">'+tr('Mova seus dados para outro aparelho usando um arquivo de backup.','Move your data to another device using a backup file.')+'</p>'+prefActions318(prefAction318('export',tr('Exportar cópia','Export backup')),prefAction318('import',tr('Importar cópia','Import backup'),tr('Substitui os registros locais após confirmação','Replaces local records after confirmation')))+prefNote318(tr('O arquivo JSON não é criptografado e pode conter informações privadas. Guarde-o em segurança.','The JSON file is unencrypted and may contain private information. Store it securely.'))+'</section>';
   window.umPassoWebAgenda=()=>header(tr('Minha agenda','My calendar'),tr('Planeje compromissos e exporte para o calendário.','Plan events and export them to your calendar.'),'',false)+card(tr('Calendário do celular','Phone calendar'),'<p class="description">'+tr('O PWA não lê eventos do calendário do iPhone. Você pode exportar uma tarefa como arquivo .ics e abrir no Calendário.','The PWA cannot read iPhone calendar events. Export a task as an .ics file and open it in Calendar.')+'</p><button class="button secondary full34" data-action="calendar23">'+tr('Exportar tarefa para calendário','Export task to calendar')+'</button>');
   const escapeICS=x=>String(x).replace(/\\/g,'\\\\').replace(/\r\n|\r|\n/g,'\\n').replace(/;/g,'\\;').replace(/,/g,'\\,');
   const dateICS=ms=>new Date(ms).toISOString().replace(/[-:]/g,'').replace(/\.\d{3}Z$/,'Z');
@@ -123,31 +123,28 @@
     const old = document.getElementById('pwa-update-settings');
     if (old) old.remove();
     if (typeof page === 'undefined' || page !== 'atualizacoes') return;
-    const box = make('section', '', 'card page-card'); box.id = 'pwa-update-settings';
-    box.append(make('h2', tr('Atualizações','Updates')));
-    box.append(make('p', tr('Versão em uso: ','Installed version: ') + (info ? info.version : tr('Verificando…','Checking…')), 'description'));
-    const status = make('p', failure || (applying ? tr('Aplicando atualização…','Applying update…') :
-      readyToReload ? tr('Atualização pronta para recarregar.','Update ready to reload.') : pending ? tr('Nova versão disponível.','New version available.') :
-      checking ? tr('Verificando…','Checking…') : !sw ? tr('Atualização automática indisponível neste navegador.','Automatic updates unavailable in this browser.') :
-      !navigator.onLine ? tr('Sem conexão. O aplicativo continua disponível offline.','Offline. Your app remains available.') :
-      tr('Verificação automática ao abrir o aplicativo.','Automatic check when opening the app.')), 'description');
-    status.setAttribute('role','status'); box.append(status);
-    const b = button(tr('Verificar atualizações','Check for updates'), () => check(true)); b.disabled = checking || !registration || applying || !navigator.onLine;
-    box.append(b);
-    if (pending || readyToReload) box.append(button(tr('Atualizar agora','Update now'), updateNow, true));
-    if (info && Array.isArray(info.notes)) {
-      const details = make('details'); details.style.marginTop = '14px';
+    const box = make('section', '', 'card page-card ota312 update-hero318'); box.id = 'pwa-update-settings';
+    const meta=make('div','','update-meta318');meta.append(make('span',tr('Canal web','Web channel')),make('span',tr('Instalada','Installed'),'update-label318'));box.append(meta);
+    box.append(make('h2',info?info.version:tr('Verificando…','Checking…'),'update-version318'));
+    const current=!!info&&!pending&&!applying&&!checking&&!failure&&navigator.onLine;
+    const statusBox=make('div','','update-status318'+(current?' current':failure?' warning':''));
+    const indicator=make('span',current?'✓':failure?'!':pending?'↑':'•','update-indicator318');indicator.setAttribute('aria-hidden','true');
+    const words=make('div');
+    const status=make('p',failure||(applying?tr('Aplicando atualização…','Applying update…'):readyToReload?tr('Atualização pronta para recarregar.','Update ready to reload.'):pending?tr('Nova versão disponível.','New version available.'):checking?tr('Verificando…','Checking…'):!sw?tr('Atualização automática indisponível neste navegador.','Automatic updates unavailable in this browser.'):!navigator.onLine?tr('Sem conexão. O app continua disponível offline.','Offline. Your app remains available.'):tr('Verificação automática ao abrir o aplicativo.','Automatic check when opening the app.')));
+    status.setAttribute('role','status');words.append(status);if(pendingInfo)words.append(make('small',tr('Nova versão: ','New version: ')+pendingInfo.version));statusBox.append(indicator,words);box.append(statusBox);
+    if(pending||readyToReload){const apply=button(tr('Atualizar agora','Update now'),updateNow,true);apply.classList.add('full34');box.append(apply);}
+    const b=button(tr('Verificar atualizações','Check for updates'),()=>check(true),!pending&&!readyToReload);b.disabled=checking||!registration||applying||!navigator.onLine;b.classList.add('full34');box.append(b);
+    if(info&&Array.isArray(info.notes)){
+      const history=make('div','','update-history318');const details=make('details','','pref-info318');
       details.append(make('summary',tr('Histórico de novidades','Release history')));
-      for (const note of info.notes) {
-        details.append(make('p', note.version + ' — ' + tr(note.text,note.en||note.text), 'description'));
-      }
-      box.append(details);
+      for(const note of info.notes)details.append(make('p',note.version+' — '+tr(note.text,note.en||note.text),'description'));
+      history.append(details);box.append(history);
     }
     const panel=document.getElementById('pwa-update-panel');
     if(panel)panel.replaceChildren(box);else main.append(box);
   }
   function refresh() { settings(); banner(); }
-  window.umPassoWebVersion=()=>info?.version||'3.12.4';
+  window.umPassoWebVersion=()=>info?.version||'3.12.6';
   const decorate = window.umPassoWebDecorate;
   window.umPassoWebDecorate = pageName => { if (decorate) decorate(pageName); settings(); };
   async function detect() {

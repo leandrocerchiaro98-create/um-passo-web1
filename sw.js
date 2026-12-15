@@ -1,7 +1,8 @@
 // A cada publicação que altera o app, incremente RELEASE e adicione uma entrada a NOTES.
-const RELEASE = '3.12.4';
+const RELEASE = '3.12.6';
 const NOTES = [
-  { version: RELEASE, text: 'Exclusão de medicamentos, configuração de rotina simplificada e retirada da caixa de pensamentos.', en: 'Delete medications, simplified routine setup and removal of the thought box.' },
+  { version: RELEASE, text: 'Refinamento visual de Perfil, backups, diagnóstico e atualizações. Mais espaço, hierarquia e listas de ações.', en: 'Refined Profile, backups, diagnostics and updates with clearer spacing, hierarchy and action rows.' },
+  { version: '3.12.4', text: 'Exclusão de medicamentos, configuração de rotina simplificada e retirada da caixa de pensamentos.', en: 'Delete medications, simplified routine setup and removal of the thought box.' },
   { version: '3.12.3', text: 'Encerramento cinematográfico: a escada do Um Passo, reflexão editorial e uma identidade própria.', en: 'Cinematic day completion: the Um Passo stairs, an editorial reflection and a distinctive identity.' },
   { version: '3.12.2', text: 'Novo encerramento do dia: tela imersiva, destaque do progresso e reflexão em um visual mais elegante.', en: 'New day completion: immersive screen, clear progress and an elegant reflection.' },
   { version: '3.12.1', text: 'Dia concluído: reconhecimento e reflexão diária bilíngue ao chegar a 100% dos passos e tarefas.', en: 'Day complete: recognition and a bilingual daily reflection when all steps and tasks are complete.' },
