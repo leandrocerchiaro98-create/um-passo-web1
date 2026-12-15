@@ -128,10 +128,10 @@ function status312(){
  try{return JSON.parse(window.UmPassoAndroid?.updateStatus312?.()||'{}')}catch{return {}}
 }
 function betaLink312(){return '<section class="card page-card"><h2>'+u312('Teste beta','Beta test')+'</h2><button class="button secondary full34" data-page="beta">'+u312('Enviar avaliação','Send feedback')+'</button></section>'}
-function renderBeta312(){return header('Um Passo Beta 3.13.3',u312('Ajude a melhorar o aplicativo.','Help improve the app.'),'',false)+'<section class="card page-card"><h2>'+u312('Sua avaliação','Your feedback')+'</h2><p class="description">'+u312('Nada é enviado automaticamente. Não inclua nomes, medicamentos ou dados pessoais. Copie o texto e envie a quem convidou você.','Nothing is sent automatically. Do not include names, medications or personal information. Copy your feedback and send it to your inviter.')+'</p><form id="betaFeedback312" class="field"><label>'+u312('Facilidade de uso (1 a 5)','Ease of use (1 to 5)')+'</label><select name="rating">'+[5,4,3,2,1].map(n=>'<option>'+n+'</option>').join('')+'</select><label>'+u312('Sugestão ou problema','Suggestion or issue')+'</label><textarea name="feedback" maxlength="1500" rows="5"></textarea><button class="button primary">'+u312('Preparar avaliação','Prepare feedback')+'</button></form><label>'+u312('Texto para copiar e enviar','Text to copy and send')+'</label><textarea id="betaOutput312" readonly rows="6"></textarea><button class="button secondary full34" data-page="ajustes">'+u312('Voltar ao Perfil','Back to Profile')+'</button></section>'}
-document.addEventListener('submit',e=>{if(e.target.id!=='betaFeedback312')return;e.preventDefault();const f=new FormData(e.target);document.getElementById('betaOutput312').value=['Um Passo Beta 3.13.3',u312('Facilidade: ','Ease: ')+f.get('rating'),String(f.get('feedback')||'')].join('\n')});
+function renderBeta312(){return header('Um Passo Beta 3.14.0',u312('Ajude a melhorar o aplicativo.','Help improve the app.'),'',false)+'<section class="card page-card"><h2>'+u312('Sua avaliação','Your feedback')+'</h2><p class="description">'+u312('Nada é enviado automaticamente. Não inclua nomes, medicamentos ou dados pessoais. Copie o texto e envie a quem convidou você.','Nothing is sent automatically. Do not include names, medications or personal information. Copy your feedback and send it to your inviter.')+'</p><form id="betaFeedback312" class="field"><label>'+u312('Facilidade de uso (1 a 5)','Ease of use (1 to 5)')+'</label><select name="rating">'+[5,4,3,2,1].map(n=>'<option>'+n+'</option>').join('')+'</select><label>'+u312('Sugestão ou problema','Suggestion or issue')+'</label><textarea name="feedback" maxlength="1500" rows="5"></textarea><button class="button primary">'+u312('Preparar avaliação','Prepare feedback')+'</button></form><label>'+u312('Texto para copiar e enviar','Text to copy and send')+'</label><textarea id="betaOutput312" readonly rows="6"></textarea><button class="button secondary full34" data-page="ajustes">'+u312('Voltar ao Perfil','Back to Profile')+'</button></section>'}
+document.addEventListener('submit',e=>{if(e.target.id!=='betaFeedback312')return;e.preventDefault();const f=new FormData(e.target);document.getElementById('betaOutput312').value=['Um Passo Beta 3.14.0',u312('Facilidade: ','Ease: ')+f.get('rating'),String(f.get('feedback')||'')].join('\n')});
 
-function updateLink312(){return '<section class="card page-card pref-panel318"><h2>'+u312('Atualizações','Updates')+'</h2>'+prefActions318(prefAction318('atualizacoes',u312('Versão instalada','Installed version'),msg311('Canal beta','Beta channel')+' · '+(window.umPassoWebVersion?.()||'3.13.3'),'page'))+'</section>';}
+function updateLink312(){return '<section class="card page-card pref-panel318"><h2>'+u312('Atualizações','Updates')+'</h2>'+prefActions318(prefAction318('atualizacoes',u312('Versão instalada','Installed version'),msg311('Canal beta','Beta channel')+' · '+(window.umPassoWebVersion?.()||'3.14.0'),'page'))+'</section>';}
 
 function updateBody312(){
  const st=status312(),native=typeof window.UmPassoAndroid?.updateCheck312==='function';
@@ -146,7 +146,7 @@ function updateBody312(){
  const working=['checking','downloading','verifying'].includes(st.state),ready=st.state==='ready',available=st.state==='available'||(st.state==='error'&&st.latestCode>st.code&&st.error!=='check');
  const progress=Math.max(0,Math.min(100,Number(st.progress)||0));
  const notes=english3102?(st.notesEn||st.notesPt):st.notesPt;
- return '<section class="card page-card ota312"><div class="section-top"><div><small>'+u312('Canal beta','Beta channel')+'</small><h2>'+esc(st.version||'3.13.3')+'</h2></div><span class="tag">'+u312('Instalada','Installed')+'</span></div><p role="status" aria-live="polite">'+esc(native?(status[st.state]||status.idle):u312('Disponível no app Android.','Available in the Android app.'))+'</p>'+(st.error?'<p class="warning39">'+esc(errors[st.error]||errors.check)+'</p>':'')+
+ return '<section class="card page-card ota312"><div class="section-top"><div><small>'+u312('Canal beta','Beta channel')+'</small><h2>'+esc(st.version||'3.14.0')+'</h2></div><span class="tag">'+u312('Instalada','Installed')+'</span></div><p role="status" aria-live="polite">'+esc(native?(status[st.state]||status.idle):u312('Disponível no app Android.','Available in the Android app.'))+'</p>'+(st.error?'<p class="warning39">'+esc(errors[st.error]||errors.check)+'</p>':'')+
  ((available||ready||['downloading','verifying'].includes(st.state))&&st.latest?'<div class="ota-release312"><strong>'+u312('Versão','Version')+' '+esc(st.latest)+'</strong><small>'+esc((Number(st.size||0)/1048576).toFixed(2))+' MB</small>'+(notes?'<p>'+esc(notes).replace(/\n/g,'<br>')+'</p>':'')+'</div>':'')+
  (st.state==='downloading'?'<progress value="'+progress+'" max="100" aria-label="'+u312('Download','Download')+'"></progress><p>'+progress+'%</p><button class="button secondary full34" data-action="otaCancel312">'+u312('Cancelar download','Cancel download')+'</button>':'')+
  (ready?'<button class="button primary full34" data-action="otaInstall312">'+u312('Instalar atualização','Install update')+'</button><p class="description">'+u312('O Android pedirá sua confirmação.','Android will ask you to confirm.')+'</p>':available?'<button class="button primary full34" data-action="otaDownload312">'+u312('Baixar atualização','Download update')+'</button>':'')+
@@ -401,7 +401,7 @@ function systemDark3101(){
 function applyTheme(){document.documentElement?.setAttribute("data-access",data.settings.access39?"large":"normal");document.documentElement?.setAttribute("data-motion",data.settings.motion30?"on":"off");document.documentElement?.setAttribute("data-text",String(data.settings.text30));try{if(appliedText30!==data.settings.text30){window.UmPassoAndroid?.textScale30?.(data.settings.text30);appliedText30=data.settings.text30}}catch{}const mode=data.settings.theme,dark=['dark','black','forest'].includes(mode)||mode==='auto'&&systemDark3101();document.documentElement?.setAttribute('data-personal-theme',mode);const skin=mode==='auto'?(dark?'dark':'light'):mode;document.documentElement?.setAttribute('data-skin',skin);document.querySelector('meta[name=theme-color]')?.setAttribute('content',mode==='auto'?(dark?'#141a23':'#eff3fa'):({light:'#e5f3e9',dark:'#121212',black:'#000000',forest:'#102820',mono:'#ffffff'})[skin]);document.documentElement?.setAttribute('data-theme',dark?'dark':'light');try{if(appliedDark30!==mode+skin){window.UmPassoAndroid?.setBars43?.(dark,mode);appliedDark30=mode+skin}}catch{}}
 function haptic(){if(!data.settings.haptic)return;try{if(window.UmPassoAndroid?.haptic)window.UmPassoAndroid.haptic();else window.navigator?.vibrate?.(25)}catch{}}
 
-// 3.13.3 – scoped profile controls. Existing data-action/data-page contracts are preserved.
+// 3.14.0 – scoped profile controls. Existing data-action/data-page contracts are preserved.
 function prefAction318(action,title,sub='',to='action',tone=''){
  return '<button type="button" class="pref-action318 '+tone+'" data-'+to+'="'+esc(action)+'"><span class="pref-action-copy318"><strong>'+esc(title)+'</strong>'+(sub?'<small>'+esc(sub)+'</small>':'')+'</span><span class="pref-arrow318" aria-hidden="true">›</span></button>';
 }
@@ -901,7 +901,7 @@ function goalCard319(g){return goalCard(g).replace('>✎</button>','><svg width=
 function renderFood319(){return renderFood37().replace(/<p class="description">[^<]*<\/p>$/,'')}
 function foodCatalog319(){return foodCatalogPanel39().replace('class="card page-card"','class="card page-card food-catalog319"').replace('class="action-grid39"','class="food-actions319"').replace('<details><summary>','<details class="pref-info318"><summary>').replace('</details></section>','</details>'+prefNote318(tr319('Informe os gramas de nutrientes da porção consumida, conforme o rótulo ou uma tabela nutricional. Metas são opcionais e não representam prescrição nutricional.','Enter nutrients for the consumed portion using the label or a nutrition table. Goals are optional and are not nutritional prescriptions.'))+'</section>')}
 
-// 3.13.3 — quiet surfaces, predictable navigation; no changes to existing record IDs.
+// 3.14.0 — quiet surfaces, predictable navigation; no changes to existing record IDs.
 const icon320Paths={
  agua:'M12 3C9 7 5 11 5 15a7 7 0 0 0 14 0c0-4-4-8-7-12z M8 16a4 4 0 0 0 4 4',
  sono:'M20.7 14.3A9 9 0 0 1 9.7 3.3 9 9 0 1 0 20.7 14.3Z',
@@ -987,3 +987,88 @@ page=pages.includes(location.hash.slice(1))?location.hash.slice(1):(!data.name&&
 consumeNative23();recordVisit();save();tick();render();setInterval(tick,300);
 
 window.umPassoImportBackup=function(json){try{const obj=JSON.parse(json);if(obj.app!=="um-passo"||!validBackup(obj.data)||obj.version>18||!validHealthBackup39(obj.data))throw Error("invalid");confirmModal(L3102("Restaurar backup?"),L3102("O arquivo contém ")+obj.data.tasks.length+L3102(" tarefa(s), ")+(obj.data.meds36?.length||0)+L3102(" medicamento(s) e ")+(obj.data.food37?.entries?.length||0)+L3102(" registro(s) alimentar(es). Substitui os dados deste aparelho; exporte a cópia atual antes de continuar. Não combina alterações."),L3102("Restaurar"),()=>restoreBackup39(obj))}catch{toast(L3102("Arquivo de backup inválido."))}};
+
+
+// 3.14 — retain the real form controls and enhance only single-choice menus.
+function choiceGroups314(select,query=''){
+ const focus=select.id==='focusTarget',fold=s=>String(s).normalize('NFD').replace(/[\u0300-\u036f]/g,'').toLowerCase().trim();
+ const groups=new Map(['','morning','afternoon','evening','other'].map(k=>[k,[]]));
+ const routines=new Map(data.routines.map(r=>[r.id,r])),tasks=new Map(data.tasks.map(t=>[t.id,t]));
+ Array.from(select.options).forEach((o,i)=>{
+  let group='',detail='';
+  if(focus&&o.value){
+   const [kind,id]=o.value.split(':'),item=kind==='r'?routines.get(id):tasks.get(id);
+   group=item?period319(item,kind==='r'):'other';
+   const n=getTarget(o.value);
+   if(n)detail=[kind==='s'?n.subtitle:'',n.minutes?n.minutes+' min':''].filter(Boolean).join(' · ');
+  }
+  const heading=group==='other'?tr319('Outras','Other'):group?periodLabel319(group):'';
+  if(fold(o.label+' '+heading+' '+detail).includes(fold(query)))groups.get(group).push({i,label:o.label,heading,detail,disabled:o.disabled||o.parentElement?.disabled===true});
+ });
+ return Array.from(groups.values()).filter(g=>g.length);
+}
+(function install314(){
+ if(typeof MutationObserver==='undefined'||typeof HTMLDialogElement==='undefined'||!HTMLDialogElement.prototype.showModal)return;
+ const sheet=document.createElement('dialog');sheet.id='choices314';sheet.setAttribute('aria-labelledby','choiceTitle314');
+ document.body.appendChild(sheet);
+ const controls=new WeakMap();let owner=null,trigger=null;
+ function close(){
+  if(!sheet.open)return;
+  const last=trigger;owner=trigger=null;sheet.close();sheet.replaceChildren();
+  if(last?.isConnected)last.focus({preventScroll:true});
+ }
+ window.closeChoice314=()=>{if(!sheet.open)return false;close();return true};
+ sheet.addEventListener('cancel',e=>{e.preventDefault();close()});
+ sheet.addEventListener('click',e=>{if(e.target===sheet){const r=sheet.getBoundingClientRect();if(e.clientY<r.top||e.clientX<r.left||e.clientX>r.right||e.clientY>r.bottom)close()}});
+ window.addEventListener('hashchange',close);
+ function label(s){
+  return s.labels?.[0]?.textContent.trim()||(s.previousElementSibling?.tagName==='LABEL'?s.previousElementSibling.textContent.trim():'')||s.getAttribute('aria-label')||tr319('Escolher opção','Choose an option');
+ }
+ function open(s,b){
+  if(sheet.open||s.disabled||!s.isConnected)return;
+  owner=s;trigger=b;
+  const title=s.id==='focusTarget'?tr319('Escolher atividade','Choose activity'):label(s);
+  const search=s.options.length>7;
+  sheet.innerHTML='<div class="pickHeader314"><h2 id="choiceTitle314">'+esc(title)+'</h2><button type="button" class="pickClose314" aria-label="'+tr319('Fechar','Close')+'">×</button></div>'+
+   (search?'<div class="pickSearch314"><input type="search" autocomplete="off" aria-label="'+tr319('Buscar','Search')+'" placeholder="'+tr319('Buscar','Search')+'"></div>':'')+'<div class="pickList314"></div>';
+  const list=sheet.querySelector('.pickList314'),input=sheet.querySelector('input');
+  function draw(){
+   const groups=choiceGroups314(s,input?.value||'');
+   list.innerHTML=groups.map(g=>'<section>'+(g[0].heading?'<h3>'+esc(g[0].heading)+'</h3>':'')+g.map(x=>'<button type="button" class="pickRow314" data-choice="'+x.i+'" aria-pressed="'+(s.selectedIndex===x.i)+'" '+(x.disabled?'disabled':'')+'><span>'+esc(x.label)+(x.detail?'<small>'+esc(x.detail)+'</small>':'')+'</span>'+(s.selectedIndex===x.i?icon320('check'):'')+'</button>').join('')+'</section>').join('')||'<p role="status">'+tr319('Nenhum resultado','No results')+'</p>';
+   list.scrollTop=0;
+  }
+  input?.addEventListener('input',draw);draw();
+  list.onclick=e=>{
+   const row=e.target.closest('[data-choice]');if(!row||row.disabled)return;
+   const i=Number(row.dataset.choice);if(!s.isConnected||!s.options[i]||s.disabled){close();return}
+   const changed=s.selectedIndex!==i;close();
+   if(changed){s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}));refresh()}
+  };
+  sheet.querySelector('.pickClose314').onclick=close;
+  sheet.showModal();b.setAttribute('aria-expanded','true');
+  const selected=list.querySelector('[aria-pressed="true"]');if(selected)selected.scrollIntoView({block:'nearest'});
+ }
+ sheet.addEventListener('close',()=>{if(!sheet.open)refresh()});
+ function refresh(){
+  if(owner&&(!owner.isConnected||owner.disabled||owner.closest('dialog:not([open])')))close();
+  document.querySelectorAll('select:not([multiple])').forEach(s=>{
+   if(s.size>1||s.closest('#choices314'))return;
+   let b=controls.get(s);
+   if(!b){
+    b=document.createElement('button');b.type='button';b.className='pickTrigger314';
+    b.setAttribute('aria-haspopup','dialog');b.setAttribute('aria-controls',sheet.id);
+    b.innerHTML='<span></span>'+icon320('chevron');
+    b.onclick=()=>open(s,b);s.after(b);controls.set(s,b);s.classList.add('pickSource314');
+    s.addEventListener('click',e=>{e.preventDefault();open(s,b)});
+   }
+   const title=s.options[s.selectedIndex]?.label||tr319('Selecionar','Select');
+   if(b.firstChild.textContent!==title)b.firstChild.textContent=title;
+   if(b.disabled!==s.disabled)b.disabled=s.disabled;
+   b.hidden=s.hidden;b.setAttribute('aria-label',label(s)+': '+title);b.setAttribute('aria-expanded',String(owner===s));
+  });
+ }
+ const observer=new MutationObserver(records=>{if(records.some(r=>!sheet.contains(r.target)&&!r.target.closest?.('.pickTrigger314')&&(r.type==='attributes'?r.target.tagName==='SELECT':[...r.addedNodes,...r.removedNodes].some(n=>n.nodeType===1&&(n.matches('select,option')||n.querySelector('select'))))))refresh()});
+ observer.observe(document.body,{subtree:true,childList:true,attributes:true,attributeFilter:['disabled','hidden','open']});
+ document.addEventListener('change',()=>queueMicrotask(refresh));document.addEventListener('close',e=>{if(owner&&e.target.contains(owner))close()},true);
+ refresh();
+})();

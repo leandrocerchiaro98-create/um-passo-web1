@@ -738,7 +738,7 @@ dialog.reward313-dialog::backdrop{background:#040605ce;backdrop-filter:blur(5px)
 @media(prefers-reduced-motion:no-preference){.module-tile320,.list-row320,.focus-reset320,.score320{transition:transform .15s ease,background .15s ease}.module-tile320:active,.focus-reset320:active,.score320:active{transform:scale(.98)}}
 
 
-/* 3.13.3 — three consistent shift sections, shared planning tiles */
+/* 3.14.0 — three consistent shift sections, shared planning tiles */
 .shifts322{gap:24px}
 .shift322{gap:12px;padding-top:7px}
 .shift322+.shift322{margin-top:5px}
@@ -751,3 +751,29 @@ dialog.reward313-dialog::backdrop{background:#040605ce;backdrop-filter:blur(5px)
 .shift-add322{display:grid;place-items:center;width:44px;height:44px;padding:0;background:var(--white);border:1px solid var(--line);border-radius:14px;color:var(--green-dark)}
 .shift-empty322{margin:0;padding:14px 16px;color:var(--muted);border:1px solid var(--line);background:var(--white);border-radius:18px;font-size:.88em}
 @media(max-width:350px){.shift-head322{gap:6px}.shift-icon322{width:36px;height:36px}.shift-add322{width:42px;height:44px}}
+
+
+/* Shared choice sheet */
+select.pickSource314{display:none!important}
+.pickTrigger314{display:flex;align-items:center;justify-content:space-between;text-align:left;gap:10px;min-width:0;max-width:100%;width:100%;padding:12px 14px;min-height:48px;background:var(--white);color:var(--ink);border:1px solid var(--line);border-radius:14px;font:inherit}
+.pickTrigger314[hidden]{display:none!important}
+.pickTrigger314 span,.pickRow314 span{min-width:0;overflow-wrap:anywhere;line-height:1.35}
+.pickTrigger314 svg{width:17px;height:17px;color:var(--muted);transform:rotate(90deg)}
+#language3102+.pickTrigger314{width:auto}
+#choices314[open]{position:fixed;inset:auto 0 0;margin:0 auto;width:min(100%,520px);max-width:100%;padding:0 0 env(safe-area-inset-bottom);border:1px solid var(--line);border-bottom:0;border-radius:26px 26px 0 0;background:var(--white);color:var(--ink);max-height:82vh;max-height:82dvh;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 -16px 55px #0002;text-align:left}
+#choices314::backdrop{background:rgba(2,8,16,.5);backdrop-filter:blur(4px)}
+.pickHeader314{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 18px 12px 22px}
+.pickHeader314 h2{margin:0;font-size:1.23em;letter-spacing:-.03em;overflow-wrap:anywhere}
+.pickClose314{display:grid;place-items:center;flex:none;width:44px;height:44px;background:var(--soft);color:var(--ink);border:0;border-radius:50%;font:400 26px/1 system-ui}
+.pickSearch314{padding:0 18px 12px}
+#choices314 .pickSearch314 input{width:100%;padding:12px 16px;border-radius:14px;background:var(--bg);color:var(--ink);font-size:max(16px,1em)}
+.pickList314{overflow:auto;overscroll-behavior:contain;min-height:0;padding:0 14px 18px}
+.pickList314 h3,.pickList314 p{margin:0;padding:14px 10px 7px;font-size:.84em;color:var(--muted)}
+.pickRow314{display:flex;align-items:center;justify-content:space-between;gap:14px;width:100%;min-height:54px;padding:14px 12px;background:none;color:var(--ink);border:0;border-radius:14px;text-align:left;font:inherit}
+.pickRow314[aria-pressed=true]{background:var(--soft);color:var(--green-dark);font-weight:650}
+.pickRow314 small{display:block;color:var(--muted);font-weight:400;margin-top:3px;font-size:.83em}
+.pickRow314 svg{width:22px;height:22px;flex:none}
+.pickRow314:active,.pickTrigger314:active{background:var(--soft)}
+@media(min-width:761px){#choices314[open]{inset:0;margin:auto;border-radius:24px;border:1px solid var(--line)}}
+@media(prefers-reduced-motion:no-preference){html:not([data-motion=off]) #choices314[open]{animation:rise314 .18s ease-out}}
+@keyframes rise314{from{transform:translateY(18px);opacity:.3}to{transform:none;opacity:1}}
