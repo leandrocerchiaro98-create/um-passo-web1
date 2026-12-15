@@ -1,4 +1,4 @@
-UM PASSO WEB 3.13.0 — ATUALIZAÇÕES
+UM PASSO WEB 3.13.1 — ATUALIZAÇÕES
 URL permanente: https://leandrocerchiaro98-create.github.io/um-passo-web1/
 No iPhone: Safari > Compartilhar > Adicionar à Tela de Início. Abra online uma vez para preparar o cache.
 Dados locais sujeitos à limpeza pelo navegador. Exporte backups JSON em Configurações; não são criptografados. Não publique backups.
@@ -27,4 +27,4 @@ Novidade: dia concluído e reflexão bilíngue diária quando o progresso chegar
 
 3.12.4: exclusão de medicamentos, configuração de rotina simplificada e retirada da caixa de pensamentos. Interface, temas e navegação preservados.
 
-3.13.0: refinamento visual das telas de Perfil, backup, diagnóstico e atualizações. Organização e recursos mantidos.
+3.13.1: refinamento visual das telas de Perfil, backup, diagnóstico e atualizações. Organização e recursos mantidos.
