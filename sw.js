@@ -1,7 +1,8 @@
 // A cada publicação que altera o app, incremente RELEASE e adicione uma entrada a NOTES.
-const RELEASE = '3.13.2';
+const RELEASE = '3.13.3';
 const NOTES = [
-  { version: RELEASE, text: 'Ajuste de tipografia do cronômetro.', en: 'Timer typography refinement.' },
+  { version: RELEASE, text: 'Planejar em grade e rotina organizada em manhã, tarde e noite.', en: 'Planning grid and morning, afternoon and evening routines.' },
+  { version: '3.13.2', text: 'Ajuste de tipografia do cronômetro.', en: 'Timer typography refinement.' },
   { version: '3.13.1', text: 'Módulos em grade, modo foco simplificado, evolução integrada e planejamento atento a períodos e compromissos.', en: 'Module grid, simpler focus, integrated progress and schedule-aware planning.' },
   { version: '3.13.0', text: 'Minha rotina unificada, planejamento por tempo e disposição, alarmes mais claros, módulos personalizáveis e acabamento visual.', en: 'Unified routine, time and energy planning, clearer alarms, customizable modules and refined layouts.' },
   { version: '3.12.6', text: 'Refinamento visual de Perfil, backups, diagnóstico e atualizações. Mais espaço, hierarquia e listas de ações.', en: 'Refined Profile, backups, diagnostics and updates with clearer spacing, hierarchy and action rows.' },

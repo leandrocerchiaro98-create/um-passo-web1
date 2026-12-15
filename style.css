@@ -737,3 +737,17 @@ dialog.reward313-dialog::backdrop{background:#040605ce;backdrop-filter:blur(5px)
 @media(max-width:350px){.module-tile320{padding:14px;min-height:114px;border-radius:18px}.module-tile320 strong{font-size:.9em}.timer-presets320{grid-template-columns:repeat(2,minmax(0,1fr))}.evolution-chart320{gap:5px}.evolution-stats320>div+div{padding-left:10px}}
 @media(prefers-reduced-motion:no-preference){.module-tile320,.list-row320,.focus-reset320,.score320{transition:transform .15s ease,background .15s ease}.module-tile320:active,.focus-reset320:active,.score320:active{transform:scale(.98)}}
 
+
+/* 3.13.3 — three consistent shift sections, shared planning tiles */
+.shifts322{gap:24px}
+.shift322{gap:12px;padding-top:7px}
+.shift322+.shift322{margin-top:5px}
+.shift-head322{display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;gap:10px;padding:3px 2px;min-width:0}
+.shift-icon322{display:grid;place-items:center;width:44px;height:44px;background:var(--soft);color:var(--green-dark);border-radius:14px}
+.shift-icon322 svg,.shift-add322 svg,.shift-empty322 svg{width:22px;height:22px;flex:none}
+.shift-head322 h2{font-size:1.14em;margin:0;line-height:1.25;letter-spacing:-.025em}
+.shift-head322 small{display:block;font-size:.75em;color:var(--muted);margin-top:4px;line-height:1.3}
+.shift-count322{color:var(--muted);font-size:.82em;font-variant-numeric:tabular-nums;white-space:nowrap}
+.shift-add322{display:grid;place-items:center;width:44px;height:44px;padding:0;background:var(--white);border:1px solid var(--line);border-radius:14px;color:var(--green-dark)}
+.shift-empty322{margin:0;padding:14px 16px;color:var(--muted);border:1px solid var(--line);background:var(--white);border-radius:18px;font-size:.88em}
+@media(max-width:350px){.shift-head322{gap:6px}.shift-icon322{width:36px;height:36px}.shift-add322{width:42px;height:44px}}
